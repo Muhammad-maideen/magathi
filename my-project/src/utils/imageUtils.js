@@ -67,10 +67,6 @@ export const processImageUrl = (imageUrl, category) => {
   }
   
   if (isValidImageUrl(imageUrl)) {
-    // If it's a local upload, prepend the backend URL
-    if (imageUrl.startsWith('/uploads/')) {
-      return `http://localhost:5000${imageUrl}`;
-    }
     return imageUrl;
   }
   

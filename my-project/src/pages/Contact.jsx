@@ -101,15 +101,8 @@ const ContactPage = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('http://localhost:5000/api/contact/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await response.json();
+      // Static frontend mode: simulate successful submission
+      const data = { success: true, message: "Message sent successfully! We'll get back to you soon." };
 
       if (data.success) {
         setSnackbar({

@@ -8,49 +8,6 @@ export default defineConfig({
   build: {
     // Optimize bundle size
     minify: 'esbuild', // Changed from terser to esbuild for better performance
-    // Code splitting configuration
-    rollupOptions: {
-      output: {
-        manualChunks: (id) => {
-          // Vendor chunks
-          if (id.includes('node_modules')) {
-            // React core
-            if (id.includes('react') && !id.includes('react-dom')) {
-              return 'vendor-react';
-            }
-            if (id.includes('react-dom')) {
-              return 'vendor-react-dom';
-            }
-            // Router
-            if (id.includes('react-router')) {
-              return 'vendor-router';
-            }
-            // Chart libraries (recharts)
-            if (id.includes('recharts')) {
-              return 'vendor-charts';
-            }
-            // Animation libraries
-            if (id.includes('framer-motion')) {
-              return 'vendor-animations';
-            }
-            // UI libraries
-            if (id.includes('lucide-react')) {
-              return 'vendor-icons';
-            }
-            // Helmet for SEO
-            if (id.includes('react-helmet')) {
-              return 'vendor-helmet';
-            }
-            // Other large vendor libraries
-            if (id.includes('axios') || id.includes('firebase')) {
-              return 'vendor-utils';
-            }
-            // All other node_modules
-            return 'vendor';
-          }
-        },
-      },
-    },
     // Asset optimization
     assetsInlineLimit: 4096,
     // Source maps for production debugging

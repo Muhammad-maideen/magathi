@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { blogPosts } from '../data/blogData';
 
 // Use relative URL to leverage Vite proxy
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
@@ -77,40 +78,42 @@ class BlogService {
 
   // Public methods (no auth required)
   async getPublishedBlogs(params = {}) {
-    try {
-      const response = await this.api.get('/', { params });
-      return response.data;
-    } catch (error) {
-      // Suppress connection/timeout errors - return empty data structure
-      if (error.suppressError || error.isConnectionError) {
-        return { blogs: [], total: 0, totalPages: 1, currentPage: 1 };
-      }
-      // Only log non-connection errors in development
-      if (process.env.NODE_ENV === 'development' && !error.suppressError) {
-        console.error('Error fetching published blogs:', error);
-      }
-      throw error;
-    }
+    const mapped = blogPosts.map((p) => ({
+      ...p,
+      _id: String(p.id),
+      slug: String(p.id),
+      featuredImage: p.image,
+      excerpt: p.description,
+      publishedAt: p.date,
+      status: 'published',
+    }));
+    return {
+      blogs: mapped,
+      total: mapped.length,
+      totalPages: 1,
+      currentPage: 1,
+    };
   }
 
   async getBlogBySlug(slug) {
-    try {
-      const response = await this.api.get(`/slug/${slug}`);
-      return response.data;
-    } catch (error) {
-      // Suppress connection/timeout errors
-      if (error.suppressError || error.isConnectionError) {
-        return null;
-      }
-      // Only log non-connection errors in development
-      if (process.env.NODE_ENV === 'development' && !error.suppressError) {
-        console.error('Error fetching blog by slug:', error);
-      }
-      throw error;
-    }
+    const post = blogPosts.find((p) => String(p.id) === String(slug));
+    if (!post) return null;
+    return {
+      ...post,
+      _id: String(post.id),
+      slug: String(post.id),
+      featuredImage: post.image,
+      excerpt: p.description,
+      publishedAt: p.date,
+      status: 'published',
+    };
   }
 
   async getBlogById(id) {
+    return this.getBlogBySlug(id);
+  }
+
+  async _unusedGetBlogById(id) {
     try {
       const response = await this.api.get(`/${id}`);
       return response.data;
